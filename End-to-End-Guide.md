@@ -1,4 +1,6 @@
-# Installation
+# How to Use This Tool
+
+## Installation
 This is an end-to-end guide to configure the `nexploit-cli` environment.
 ## nexploit-cli
 Install and configure `@neuralegion/nexploit-cli`.
