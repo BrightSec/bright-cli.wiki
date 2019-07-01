@@ -66,11 +66,16 @@ See details in [mocha-nexmock-reporter](https://github.com/NeuraLegion/mocha-nex
 * If for some reason you can't use `Blob` or `File`, you must implement a `Readable` stream like this:
     ```javascript
     const file = new Readable({
-        name: 'index.html',
         readable: true,
         read(size) {
             // ...
         }
+    });
+
+    Object.assign(file, {
+	name: 'index.html',
+	type: 'application/x-moz-file',
+	size: 2
     });
     
     file.push('<a id="a"><b id="b">hey!</b></a>');
