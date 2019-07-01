@@ -1,11 +1,11 @@
 # Installation
-End-to-end guide to configure `nexploit-cli` environment.
+This is an end-to-end guide to configure the `nexploit-cli` environment.
 ## nexploit-cli
 Install and configure `@neuralegion/nexploit-cli`.
 ```bash
 $ npm i -g @neuralegion/nexploit-cli
 ```
-See [README.md](https://github.com/NeuraLegion/nexploit-cli#readme)
+For more info see [README.md](https://github.com/NeuraLegion/nexploit-cli#readme)
 ## nexmock
 Install `@neuralegion/nexmock` (it's `fetch-mock` fork):
 ```bash
@@ -15,7 +15,7 @@ Change `fetch-mock` import  to `@neuralegion/nexmock`:
 ```javascript
 const fetchMock = require('@neuralegion/nexmock');
 ```
-See [example](https://github.com/NeuraLegion/nexmock/tree/master/example)
+See code [example](https://github.com/NeuraLegion/nexmock/tree/master/example)
 ## karma or mocha
 Install and configure either of the following reporters:
 * [karma-nexmock-reporter](https://www.npmjs.com/package/@neuralegion/karma-nexmock-reporter)
@@ -57,11 +57,11 @@ or
 mocha --reporter @neuralegion/mocha-nexmock-reporter --reporter-options path=./.nexmock
 ```
 See details in [mocha-nexmock-reporter](https://github.com/NeuraLegion/mocha-nexmock-reporter#readme)
-### Troubleshooting
- When testing in a nodejs use:
-* [node-fetch](https://www.npmjs.com/package/node-fetch) - the implemetation of [fetch](https://developer.mozilla.org/en-US/docs/Web/API/WindowOrWorkerGlobalScope/fetch). Also it provides a better implementation of [Blob](https://developer.mozilla.org/en-US/docs/Web/API/Blob)
-* [form-data](https://www.npmjs.com/package/@neuralegion/form-data) - the implemetation of [FormData](https://developer.mozilla.org/en-US/docs/Web/API/FormData)
-* If for some reason you can't use `Blob` or `File`, you must implement `Readable` stream like this:
+# Troubleshooting
+ When using 'nexploit-cli' with nodejs based testing, use the following tools for debugging information:
+* [node-fetch](https://www.npmjs.com/package/node-fetch) - the implementation of [fetch](https://developer.mozilla.org/en-US/docs/Web/API/WindowOrWorkerGlobalScope/fetch). Also provides a better implementation of [Blob](https://developer.mozilla.org/en-US/docs/Web/API/Blob)
+* [form-data](https://www.npmjs.com/package/@neuralegion/form-data) - the implementation of [FormData](https://developer.mozilla.org/en-US/docs/Web/API/FormData)
+* If for some reason you can't use `Blob` or `File`, you must implement a `Readable` stream like this:
     ```javascript
     const file = new Readable({
         name: 'index.html',
